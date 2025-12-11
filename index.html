@@ -3,546 +3,663 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, My Love!</title>
+    <title>To The Moon & Back</title>
     
-    <!-- Tailwind CSS for layout -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Homemade+Apple&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome for Icons -->
+    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* Custom Animations and Styles */
+        :root {
+            --primary: #ffd700;
+            --glow: 0 0 10px #ffd700, 0 0 20px #ffd700;
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            overflow-x: hidden;
-            transition: background 1s ease;
-            cursor: url('data:image/svg+xml;utf8,<svg id="heart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff4757" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
-        }
-
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .font-hand {
-            font-family: 'Dancing Script', cursive;
-        }
-
-        .font-cute {
-            font-family: 'Pacifico', cursive;
-        }
-
-        /* Glassmorphism Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.4);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        /* Floating Hearts Animation */
-        .floating-heart {
-            position: absolute;
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(ellipse at bottom, #0f172a 0%, #000000 100%);
             color: #fff;
-            animation: floatUp 5s linear infinite;
-            opacity: 0;
-            pointer-events: none;
+            overflow-x: hidden;
+            min-height: 100vh;
+            cursor: default; 
+        }
+
+        /* Typography */
+        .font-title { font-family: 'Cinzel', serif; }
+        .font-script { font-family: 'Homemade Apple', cursive; }
+
+        /* Star Background */
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Dark */
+        .glass-dark {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+        .glass-dark:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.1);
+        }
+
+        /* Moon Animation */
+        .moon-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #fefcd7;
+            box-shadow: 0 0 50px #fefcd7, inset -20px -20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            animation: moonFloat 6s ease-in-out infinite;
+        }
+        @keyframes moonFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Potions */
+        .potion-bottle {
+            width: 60px;
+            height: 80px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 40% 40% 10% 10%;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+        .potion-bottle::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 15px;
+            background: #8b4513; /* Cork */
+            border-radius: 2px;
+        }
+        .potion-liquid {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            transition: height 0.5s;
+        }
+        .potion-liquid.bubble {
+            animation: bubble 2s infinite;
+        }
+        .potion-bottle:hover { transform: translateY(-10px) rotate(5deg); }
+        .potion-bottle:active { transform: scale(0.95); }
+
+        /* Planet Styles */
+        .planet {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .planet:hover { transform: scale(1.1); }
+        .planet-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 120px; height: 30px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(-20deg);
+        }
+
+        /* Shooting Star Button */
+        .star-btn {
+            background: linear-gradient(45deg, #ffd700, #ffec8b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { filter: brightness(100%); }
+            50% { filter: brightness(150%) drop-shadow(0 0 10px gold); }
+            100% { filter: brightness(100%); }
+        }
+
+        /* Fade In Animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* IMPROVED LANTERN STYLES */
+        .lantern {
+            position: fixed;
+            width: 40px;
+            height: 55px;
+            background: radial-gradient(circle at 50% 60%, #ffeb3b, #ff9800);
+            border-radius: 12px 12px 20px 20px;
+            box-shadow: 0 0 30px #ff9800, 0 0 60px #ff5722;
+            animation: floatUp 15s linear forwards;
+            z-index: 9999;
+            opacity: 0.95;
+            pointer-events: none; /* Fix: Lanterns won't block clicks */
+        }
+        .lantern::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 4px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+        }
+        .lantern::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 4px;
+            background: rgba(0,0,0,0.4);
+        }
+        .lantern-flame {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px #ffeb3b;
+            animation: flicker 0.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
         }
 
         @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+            0% { bottom: -100px; transform: scale(0.6) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            50% { transform: scale(0.8) rotate(2deg); }
+            100% { bottom: 120vh; transform: scale(0.4) rotate(-2deg); opacity: 0; }
         }
 
-        /* Cake Candle Animation */
-        .candle-flame {
-            animation: flicker 1s infinite alternate;
-            transform-origin: center bottom;
-            cursor: pointer;
-            z-index: 50; /* Ensure it's clickable */
+        /* Solar System Styles */
+        .orbit-container {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            animation: spin 20s linear infinite;
         }
+        .orbit-container:hover { animation-play-state: paused; }
         
-        /* Hitbox for easier clicking */
-        .candle-hitbox {
+        .orbit-planet {
             position: absolute;
-            top: -40px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 80px;
-            z-index: 60;
+            border-radius: 50%;
             cursor: pointer;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
         }
-
-        @keyframes flicker {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(1.1); opacity: 0.8; }
-        }
-
-        .blown-out {
-            display: none;
-        }
-
-        /* Coupon Card Hover */
-        .coupon-card {
-            transition: all 0.3s ease;
-        }
-        .coupon-card:hover {
-            transform: translateY(-10px) rotate(2deg);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-        }
-
-        /* Balloon Animation */
-        .balloon {
-            position: fixed;
-            bottom: -50px;
-            font-size: 3rem;
-            animation: floatBalloon 6s linear forwards;
-            cursor: pointer;
-            z-index: 100;
-            user-select: none;
-        }
+        .orbit-planet:hover { transform: scale(1.5); z-index: 10; }
         
-        @keyframes floatBalloon {
-            0% { bottom: -50px; transform: translateX(0); }
-            100% { bottom: 120vh; transform: translateX(20px); }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        /* Pulse Signal */
+        .signal-btn {
+            position: relative;
         }
-
+        .signal-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 2px solid #ffd700;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .signal-active .signal-ring {
+            animation: pulseSignal 2s ease-out infinite;
+        }
+        @keyframes pulseSignal {
+            0% { width: 100%; height: 100%; opacity: 1; }
+            100% { width: 300%; height: 300%; opacity: 0; }
+        }
     </style>
 </head>
-<body class="min-h-screen text-gray-800 pb-20">
+<body class="selection:bg-yellow-500 selection:text-black">
 
-    <!-- Floating Background Elements (Created via JS) -->
-    <div id="background-effects" class="fixed inset-0 pointer-events-none z-0"></div>
+    <canvas id="star-canvas"></canvas>
 
-    <!-- Main Container -->
-    <div class="relative z-10 max-w-4xl mx-auto px-4 py-12 flex flex-col items-center gap-12">
+    <div class="relative z-10 max-w-4xl mx-auto px-6 py-20 flex flex-col items-center gap-24">
 
-        <!-- Header Section -->
-        <header class="text-center animate-fade-in-down">
-            <div class="inline-block px-6 py-2 bg-white/30 rounded-full text-white font-bold tracking-widest uppercase text-xs mb-4 shadow-sm">
-                Today is Special
+        <!-- HERO -->
+        <header class="text-center relative w-full flex flex-col items-center animate-[fadeIn_2s_ease-out]">
+            <div class="moon-container flex items-center justify-center mb-8">
+                <div class="absolute w-4 h-4 bg-yellow-200 rounded-full opacity-50 top-6 left-8"></div>
+                <div class="absolute w-8 h-8 bg-yellow-200 rounded-full opacity-40 bottom-6 right-8"></div>
+                <div class="absolute w-3 h-3 bg-yellow-200 rounded-full opacity-60 bottom-10 left-10"></div>
             </div>
-            <h1 class="font-hand text-6xl md:text-8xl text-white drop-shadow-md mb-2">
-                Happy Birthday
-            </h1>
-            <h2 class="font-cute text-4xl text-rose-600 drop-shadow-sm">
-                To My Favorite Person
-            </h2>
+            <h1 class="font-title text-5xl md:text-7xl mb-4 tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-yellow-100 to-yellow-200">Happy Birthday</h1>
+            <p class="font-script text-2xl md:text-3xl text-yellow-100 opacity-80 mt-2">To the center of my universe</p>
         </header>
 
-        <!-- The "Make a Wish" Cake Section (FIXED & IMPROVED) -->
-        <section class="w-full text-center relative">
-            <div id="cake-card" class="glass-card p-8 inline-block transform transition duration-500 relative overflow-hidden">
-                <p id="cake-instruction" class="mb-6 text-xl text-rose-800 font-semibold animate-bounce">👇 Click the flame to make a wish! 👇</p>
-                
-                <div class="relative w-48 h-48 mx-auto flex items-end justify-center">
-                    <!-- Cake Body -->
-                    <div class="w-40 h-24 bg-rose-200 rounded-lg relative border-b-8 border-rose-300 shadow-xl flex items-center justify-center">
-                        <div class="absolute -top-4 w-full h-6 bg-white rounded-full opacity-50"></div> 
-                        <div class="text-rose-400 font-cute text-xl">Love You</div>
-                    </div>
-                    <!-- Candle -->
-                    <div class="absolute bottom-24 w-4 h-16 bg-blue-300 rounded-sm border-2 border-white">
-                        <!-- Flame & Hitbox -->
-                        <div class="candle-hitbox" onclick="blowCandle()"></div> <!-- Invisible large click area -->
-                        <div id="flame" class="candle-flame absolute -top-8 left-1/2 transform -translate-x-1/2 w-6 h-8 bg-yellow-400 rounded-full blur-sm border-2 border-orange-400"></div>
-                        <div id="smoke" class="hidden absolute -top-16 left-1/2 transform -translate-x-1/2 text-gray-400 text-4xl duration-1000 opacity-0">💨</div>
-                    </div>
-                </div>
-                
-                <div id="wish-message" class="hidden mt-4">
-                    <h3 class="font-cute text-3xl text-rose-600">✨ WISH GRANTED! ✨</h3>
-                    <p class="text-sm text-gray-600">May your year be as beautiful as you!</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- NEW: Mood Switcher -->
-        <section class="glass-card p-4 w-full max-w-lg text-center">
-            <h3 class="font-hand text-2xl text-rose-500 mb-2">Set the Mood</h3>
-            <div class="flex justify-center gap-4">
-                <button onclick="setTheme('romantic')" class="px-4 py-2 bg-rose-400 text-white rounded-full hover:bg-rose-500 transition">Romantic 💕</button>
-                <button onclick="setTheme('party')" class="px-4 py-2 bg-yellow-400 text-white rounded-full hover:bg-yellow-500 transition">Party 🎉</button>
-                <button onclick="setTheme('calm')" class="px-4 py-2 bg-blue-300 text-white rounded-full hover:bg-blue-400 transition">Cozy ☁️</button>
-            </div>
-        </section>
-
-        <!-- "Open Me" Letter Section -->
-        <section class="w-full max-w-md">
-            <div class="text-center mb-6">
-                <h3 class="font-hand text-4xl text-white mb-2">A Little Note</h3>
-                <p class="text-white/80 text-sm">Tap the envelope to read</p>
-            </div>
+        <!-- SECTION 1: WHY I LOVE YOU -->
+        <section class="w-full fade-in-section">
+            <h2 class="text-center font-title text-3xl mb-12 text-yellow-100/80">Stardust & Reasons</h2>
             
-            <div class="relative w-full h-64 cursor-pointer group" onclick="toggleLetter()">
-                <div class="absolute inset-0 bg-white shadow-2xl rounded-lg transform transition-transform duration-500 z-10 flex flex-col items-center justify-center p-8 text-center border-4 border-rose-100" id="envelope-front">
-                    <i class="fas fa-heart text-6xl text-rose-400 mb-4 animate-bounce"></i>
-                    <span class="font-cute text-2xl text-gray-700">For You</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-dark p-6 rounded-xl flex items-center gap-4 group">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl">✨</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-yellow-200">Your Soul</h3>
+                        <p class="text-sm text-gray-300">The way you care so deeply for everyone around you.</p>
+                    </div>
                 </div>
-                
-                <div class="absolute inset-0 bg-yellow-50 shadow-inner rounded-lg p-6 flex items-center justify-center transform scale-95 z-0 transition-all duration-700 opacity-0" id="letter-content">
-                    <div class="text-center">
-                        <p class="font-hand text-2xl text-gray-800 leading-relaxed">
-                            "You make the world brighter just by being in it. Every day with you is my favorite adventure. Happy Birthday, beautiful!"
-                        </p>
-                        <div class="mt-4 text-rose-500 text-xl">Bubu</div>
+                <div class="glass-dark p-6 rounded-xl flex items-center gap-4 group">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl">🌙</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-yellow-200">Your Mind</h3>
+                        <p class="text-sm text-gray-300">I could listen to your thoughts and dreams forever.</p>
+                    </div>
+                </div>
+                <div class="glass-dark p-6 rounded-xl flex items-center gap-4 group">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl">🔥</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-yellow-200">Your Passion</h3>
+                        <p class="text-sm text-gray-300">Seeing your eyes light up when you love something.</p>
+                    </div>
+                </div>
+                <div class="glass-dark p-6 rounded-xl flex items-center gap-4 group">
+                    <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-xl">💫</div>
+                    <div>
+                        <h3 class="font-bold text-lg text-yellow-200">Your Strength</h3>
+                        <p class="text-sm text-gray-300">Even on hard days, you keep going. I admire that.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- NEW: Love Calculator -->
-        <section class="glass-card p-6 w-full max-w-md text-center">
-            <h3 class="font-cute text-2xl text-rose-600 mb-4">How much do I love you?</h3>
-            <button onclick="calculateLove()" class="bg-rose-500 text-white px-6 py-2 rounded-full font-bold shadow-lg hover:scale-105 transition">Calculate</button>
-            <div class="mt-4 w-full bg-gray-200 rounded-full h-6 overflow-hidden relative hidden" id="love-meter-container">
-                <div id="love-bar" class="bg-gradient-to-r from-pink-500 to-rose-600 h-6 rounded-full transition-all duration-1000 w-0"></div>
+        <!-- SECTION 2: THE JOURNEY -->
+        <section class="w-full text-center fade-in-section">
+            <h2 class="font-title text-3xl mb-12 text-yellow-100/80">Our Universe</h2>
+            <div class="relative flex flex-col md:flex-row justify-center items-center gap-12 md:gap-20">
+                <div class="absolute w-1 h-full md:w-full md:h-1 bg-gradient-to-b md:bg-gradient-to-r from-transparent via-white/20 to-transparent -z-10"></div>
+                <div class="flex flex-col items-center group cursor-default">
+                    <div class="planet bg-gradient-to-br from-blue-400 to-indigo-600 mb-4 shadow-[0_0_30px_rgba(59,130,246,0.5)]"></div>
+                    <span class="font-title text-lg">The Start</span>
+                    <span class="text-xs text-gray-400">Where it all began</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-default">
+                    <div class="planet bg-gradient-to-br from-purple-400 to-pink-600 mb-4 shadow-[0_0_30px_rgba(236,72,153,0.5)]">
+                        <div class="planet-ring"></div>
+                    </div>
+                    <span class="font-title text-lg">Memories</span>
+                    <span class="text-xs text-gray-400">Every laugh we shared</span>
+                </div>
+                <div class="flex flex-col items-center group cursor-default">
+                    <div class="planet bg-gradient-to-br from-teal-400 to-green-600 mb-4 shadow-[0_0_30px_rgba(20,184,166,0.5)]"></div>
+                    <span class="font-title text-lg">Future</span>
+                    <span class="text-xs text-gray-400">To infinity & beyond</span>
+                </div>
             </div>
-            <p id="love-result" class="mt-2 font-bold text-xl text-rose-600"></p>
         </section>
 
-        <!-- NEW: Compliment Dispenser -->
-        <section class="w-full max-w-md text-center">
-             <button onclick="giveCompliment()" class="glass-card px-8 py-4 text-xl font-bold text-rose-600 hover:bg-white transition w-full">
-                💌 Click for a Compliment
-            </button>
-            <div id="compliment-display" class="mt-4 text-white font-hand text-3xl h-10 transition-all"></div>
+        <!-- UPDATED SECTION 3: INTERSTELLAR EXPRESS (Coupons) -->
+        <section class="w-full text-center fade-in-section">
+            <h2 class="font-title text-3xl mb-12 text-yellow-100/80">Interstellar Express</h2>
+            <div class="flex flex-wrap justify-center gap-6">
+                <!-- Ticket 1: Kisses -->
+                <div class="w-full md:w-auto glass-dark px-8 py-6 rounded-lg border-l-4 border-rose-400 cursor-pointer hover:bg-white/10 transition-all group relative overflow-hidden" onclick="redeemTicket(this)">
+                    <div class="text-xs text-gray-400 uppercase tracking-widest mb-2">Unlimited</div>
+                    <h3 class="font-title text-xl text-rose-200 group-hover:text-white">Kisses</h3>
+                    <div class="mt-4 text-xs border-t border-white/10 pt-2 opacity-50">Valid: Forever</div>
+                    <div class="absolute inset-0 bg-rose-400/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                </div>
+                
+                <!-- Ticket 2: Hugs -->
+                <div class="w-full md:w-auto glass-dark px-8 py-6 rounded-lg border-l-4 border-purple-400 cursor-pointer hover:bg-white/10 transition-all group relative overflow-hidden" onclick="redeemTicket(this)">
+                    <div class="text-xs text-gray-400 uppercase tracking-widest mb-2">Unlimited</div>
+                    <h3 class="font-title text-xl text-purple-200 group-hover:text-white">Hugs</h3>
+                    <div class="mt-4 text-xs border-t border-white/10 pt-2 opacity-50">Valid: Forever</div>
+                    <div class="absolute inset-0 bg-purple-400/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                </div>
+                
+                <!-- Ticket 3: My Love -->
+                <div class="w-full md:w-auto glass-dark px-8 py-6 rounded-lg border-l-4 border-yellow-400 cursor-pointer hover:bg-white/10 transition-all group relative overflow-hidden" onclick="redeemTicket(this)">
+                    <div class="text-xs text-gray-400 uppercase tracking-widest mb-2">Infinite</div>
+                    <h3 class="font-title text-xl text-yellow-200 group-hover:text-white">My Love</h3>
+                    <div class="mt-4 text-xs border-t border-white/10 pt-2 opacity-50">Valid: Forever</div>
+                    <div class="absolute inset-0 bg-yellow-400/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                </div>
+            </div>
         </section>
 
-        <!-- Updated Love Coupons Section -->
-        <section class="w-full">
-            <h3 class="text-center font-hand text-5xl text-white mb-8 drop-shadow-md">Birthday Coupons</h3>
-            <p class="text-center text-white/90 mb-6 -mt-4">Click to redeem (Screenshots valid!)</p>
+        <!-- NEW SECTION 4: ORBITING PROMISES -->
+        <section class="w-full text-center fade-in-section flex flex-col items-center">
+            <h2 class="font-title text-3xl mb-8 text-blue-200">Orbiting Promises</h2>
+            <p class="text-xs text-gray-500 mb-8">Hover over the planets to stop them</p>
             
-            <div class="flex flex-col md:flex-row justify-center gap-6">
-                <!-- Coupon 1 -->
-                <div class="coupon-card bg-white border-dashed border-4 border-rose-300 p-6 rounded-lg shadow-xl relative overflow-hidden group cursor-pointer" onclick="redeemCoupon(this)">
-                    <div class="absolute -right-6 -top-6 bg-rose-500 text-white w-20 h-20 flex items-center justify-center transform rotate-45 text-xs font-bold shadow-md">∞</div>
-                    <h4 class="font-cute text-2xl text-gray-800">Unlimited Kisses</h4>
-                    <p class="text-gray-500 text-sm mt-2">Available forever, whenever.</p>
-                    <div class="mt-4 w-full bg-rose-100 text-rose-600 py-2 rounded text-center font-bold text-sm group-hover:bg-rose-500 group-hover:text-white transition">REDEEM</div>
+            <div class="orbit-container">
+                <!-- Sun Center -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-yellow-300 rounded-full shadow-[0_0_40px_#facc15] flex items-center justify-center text-xs font-bold text-yellow-900 z-10">
+                    US
                 </div>
-
-                <!-- Coupon 2 -->
-                <div class="coupon-card bg-white border-dashed border-4 border-indigo-300 p-6 rounded-lg shadow-xl relative overflow-hidden group cursor-pointer" onclick="redeemCoupon(this)">
-                    <div class="absolute -right-6 -top-6 bg-indigo-500 text-white w-20 h-20 flex items-center justify-center transform rotate-45 text-xs font-bold shadow-md">∞</div>
-                    <h4 class="font-cute text-2xl text-gray-800">My Heart & Soul</h4>
-                    <p class="text-gray-500 text-sm mt-2">Yours entirely. No returns.</p>
-                    <div class="mt-4 w-full bg-indigo-100 text-indigo-600 py-2 rounded text-center font-bold text-sm group-hover:bg-indigo-500 group-hover:text-white transition">REDEEM</div>
+                
+                <!-- Orbit Path -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-white/10 rounded-full"></div>
+                
+                <!-- Planets -->
+                <div class="orbit-planet w-10 h-10 bg-blue-400 top-0 left-1/2 -ml-5 -mt-5" onclick="showPromise('Always listen to you')">
+                    🌎
                 </div>
+                <div class="orbit-planet w-8 h-8 bg-red-400 bottom-10 right-0" onclick="showPromise('Protect you forever')">
+                    🪐
+                </div>
+                <div class="orbit-planet w-6 h-6 bg-purple-400 top-1/2 left-0 -ml-3" onclick="showPromise('Make you smile daily')">
+                    🌑
+                </div>
+            </div>
+            <div id="promise-display" class="h-8 mt-4 text-yellow-200 font-script text-xl opacity-0 transition-opacity"></div>
+        </section>
 
-                <!-- Coupon 3 -->
-                <div class="coupon-card bg-white border-dashed border-4 border-pink-300 p-6 rounded-lg shadow-xl relative overflow-hidden group cursor-pointer" onclick="redeemCoupon(this)">
-                    <div class="absolute -right-6 -top-6 bg-pink-500 text-white w-20 h-20 flex items-center justify-center transform rotate-45 text-xs font-bold shadow-md">UNLTD</div>
-                    <h4 class="font-cute text-2xl text-gray-800">Bear Hugs</h4>
-                    <p class="text-gray-500 text-sm mt-2">Warm, cozy, and on demand.</p>
-                    <div class="mt-4 w-full bg-pink-100 text-pink-600 py-2 rounded text-center font-bold text-sm group-hover:bg-pink-500 group-hover:text-white transition">REDEEM</div>
+        <!-- NEW SECTION 5: COSMIC SIGNAL -->
+        <section class="w-full text-center fade-in-section">
+            <h2 class="font-title text-3xl mb-4 text-pink-200">Cosmic Signal</h2>
+            <div class="flex justify-center items-center gap-8">
+                <button onclick="broadcastSignal()" class="signal-btn w-24 h-24 rounded-full bg-transparent border-4 border-yellow-400 text-yellow-400 flex items-center justify-center text-3xl hover:bg-yellow-400 hover:text-black transition-all shadow-[0_0_20px_#facc15]">
+                    <i class="fas fa-tower-broadcast"></i>
+                    <div class="signal-ring"></div>
+                    <div class="signal-ring" style="animation-delay: 0.5s"></div>
+                </button>
+            </div>
+            <p id="signal-status" class="mt-6 text-sm text-gray-400 font-mono tracking-widest">STATUS: WAITING FOR TRANSMISSION...</p>
+        </section>
+
+        <!-- SECTION 6: POTIONS -->
+        <section class="w-full text-center fade-in-section">
+            <h2 class="font-title text-3xl mb-4 text-purple-300">Magic Potion Shelf</h2>
+            <p class="text-sm opacity-60 mb-10">Take a sip if you need it</p>
+            
+            <div class="flex justify-center gap-12 items-end h-40 relative">
+                <div class="flex flex-col items-center gap-2">
+                    <div class="potion-bottle group" onclick="drinkPotion('love')">
+                        <div class="potion-liquid bg-rose-500 bubble opacity-80 group-hover:opacity-100"></div>
+                    </div>
+                    <span class="text-xs tracking-widest uppercase opacity-50">Love</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <div class="potion-bottle group" onclick="drinkPotion('calm')">
+                        <div class="potion-liquid bg-blue-400 bubble opacity-80 group-hover:opacity-100" style="height: 70%"></div>
+                    </div>
+                    <span class="text-xs tracking-widest uppercase opacity-50">Peace</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <div class="potion-bottle group" onclick="drinkPotion('hype')">
+                        <div class="potion-liquid bg-yellow-400 bubble opacity-80 group-hover:opacity-100" style="height: 50%"></div>
+                    </div>
+                    <span class="text-xs tracking-widest uppercase opacity-50">Hype</span>
+                </div>
+            </div>
+            <div id="potion-message" class="mt-8 min-h-[60px] max-w-lg mx-auto text-lg font-script text-yellow-200 transition-all opacity-0 transform translate-y-4 px-4"></div>
+        </section>
+
+        <!-- SECTION 7: LIGHT A LANTERN -->
+        <section class="w-full text-center py-10 fade-in-section relative">
+            <h2 class="font-title text-3xl mb-4 text-orange-200">Light the Sky</h2>
+            <p class="text-sm opacity-60 mb-8">Send a wish into the universe</p>
+            
+            <button onclick="releaseLantern()" class="group relative px-8 py-3 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold tracking-wider shadow-[0_0_20px_rgba(234,88,12,0.5)] hover:shadow-[0_0_40px_rgba(234,88,12,0.8)] transition-all transform hover:-translate-y-1 overflow-hidden">
+                <span class="relative z-10">Release Lantern</span>
+                <div class="absolute inset-0 bg-white/20 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+            </button>
+        </section>
+
+        <!-- SECTION 8: THE WISH -->
+        <section class="w-full text-center py-10 fade-in-section">
+            <div class="inline-block relative cursor-pointer group" onclick="catchStar(this)">
+                <i class="fas fa-star text-4xl star-btn mb-4"></i>
+                <h3 class="font-title text-xl text-white group-hover:text-yellow-300 transition-colors">Catch a Falling Star</h3>
+                <p class="text-sm text-gray-500 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Click me</p>
+                
+                <div id="wish-reveal" class="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 text-sm font-script text-yellow-200 opacity-0 transition-all">
+                    "My wish already came true the day I met you."
                 </div>
             </div>
         </section>
 
-        <!-- NEW: Balloon Release & Flower Garden -->
-        <div class="flex gap-4">
-            <button onclick="releaseBalloons()" class="px-6 py-3 bg-white/80 rounded-full font-bold text-purple-600 shadow-lg hover:scale-110 transition">
-                🎈 Release Balloons
-            </button>
-            <button onclick="plantFlower()" class="px-6 py-3 bg-white/80 rounded-full font-bold text-green-600 shadow-lg hover:scale-110 transition">
-                🌻 Plant a Flower
-            </button>
-        </div>
+        <!-- SECTION 9: INFINITE LOVE -->
+        <section class="w-full text-center py-20 px-8 border-t border-white/5 fade-in-section">
+            <h2 class="font-title text-4xl mb-8 tracking-widest">For Infinite Reasons</h2>
+            <div class="max-w-2xl mx-auto space-y-6 text-lg font-light leading-relaxed opacity-90">
+                <p>I listed a few things above, but the truth is...</p>
+                <p class="text-2xl font-script text-yellow-200">I don't love you for any specific reason.</p>
+                <p>I don't love you *because* you're smart, or kind, or beautiful (even though you are). I love you simply because <strong>you are you</strong>.</p>
+                <p>Just you, me, and infinite love.</p>
+            </div>
+            <div class="mt-12 text-6xl animate-pulse">∞</div>
+        </section>
 
-        <!-- Flower Garden Display -->
-        <div id="garden" class="w-full flex justify-center flex-wrap gap-2 text-4xl min-h-[50px]"></div>
-
-        <footer class="mt-12 text-white text-center pb-8 opacity-70 text-sm">
-            Made with <i class="fas fa-heart text-red-500 animate-pulse"></i> for you.
+        <footer class="opacity-30 text-xs pb-10 text-center">
+            Happy Birthday, my love.
         </footer>
 
     </div>
 
-    <!-- Canvas for Confetti -->
-    <canvas id="confetti" class="fixed inset-0 pointer-events-none z-50"></canvas>
-
     <script>
-        // --- 1. MOUSE TRAIL EFFECT ---
-        const colors = ["#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff", "#ffc6ff"];
-        document.addEventListener("mousemove", function (e) {
-            createParticle(e.clientX, e.clientY);
-        });
+        // --- 1. STAR BACKGROUND ---
+        const starCanvas = document.getElementById('star-canvas');
+        const starCtx = starCanvas.getContext('2d');
+        
+        function resizeCanvas() {
+            starCanvas.width = window.innerWidth;
+            starCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-        function createParticle(x, y) {
-            const particle = document.createElement("div");
-            particle.style.width = "10px";
-            particle.style.height = "10px";
-            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
-            particle.style.position = "fixed";
-            particle.style.left = x + "px";
-            particle.style.top = y + "px";
-            particle.style.borderRadius = "50%";
-            particle.style.pointerEvents = "none";
-            particle.style.transform = "translate(-50%, -50%)";
-            particle.style.zIndex = "9999";
-            document.body.appendChild(particle);
-
-            const destinationX = x + (Math.random() - 0.5) * 50;
-            const destinationY = y + (Math.random() - 0.5) * 50;
-
-            const animation = particle.animate([
-                { transform: `translate(-50%, -50%) scale(1)`, opacity: 1 },
-                { transform: `translate(${destinationX - x}px, ${destinationY - y}px) scale(0)`, opacity: 0 }
-            ], { duration: 1000, easing: "cubic-bezier(0, .9, .57, 1)", delay: Math.random() * 200 });
-
-            animation.onfinish = () => particle.remove();
+        const stars = [];
+        for(let i=0; i<300; i++) {
+            stars.push({
+                x: Math.random() * starCanvas.width,
+                y: Math.random() * starCanvas.height,
+                radius: Math.random() * 1.2,
+                alpha: Math.random(),
+                speed: Math.random() * 0.02
+            });
         }
 
-        // --- 2. FLOATING HEARTS BACKGROUND ---
-        function createFloatingHearts() {
-            const container = document.getElementById('background-effects');
-            const heart = document.createElement('div');
-            heart.classList.add('floating-heart');
-            heart.innerHTML = '❤';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 3 + 4 + 's'; 
-            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
-            container.appendChild(heart);
-            setTimeout(() => { heart.remove(); }, 6000);
+        function drawStars() {
+            starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+            starCtx.fillStyle = "white";
+            
+            stars.forEach(star => {
+                starCtx.globalAlpha = star.alpha;
+                starCtx.beginPath();
+                starCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                starCtx.fill();
+                
+                star.alpha += (Math.random() - 0.5) * 0.02;
+                if(star.alpha < 0) star.alpha = 0;
+                if(star.alpha > 0.8) star.alpha = 0.8;
+            });
+            requestAnimationFrame(drawStars);
         }
-        setInterval(createFloatingHearts, 500);
+        drawStars();
 
-        // --- 3. CAKE INTERACTION (FIXED) ---
-        function blowCandle() {
-            const flame = document.getElementById('flame');
-            const smoke = document.getElementById('smoke');
-            const wishMessage = document.getElementById('wish-message');
-            const instruction = document.getElementById('cake-instruction');
-            const container = document.getElementById('cake-card');
+        // --- 2. POTION LOGIC ---
+        function drinkPotion(type) {
+            const msgBox = document.getElementById('potion-message');
+            msgBox.style.opacity = 0;
+            msgBox.style.transform = "translateY(20px)";
+            
+            setTimeout(() => {
+                if(type === 'love') {
+                    msgBox.innerHTML = "Do you know how much I adore you? <br> More than all the stars in the sky.";
+                    msgBox.style.color = "#fb7185"; 
+                } else if (type === 'calm') {
+                    msgBox.innerHTML = "Close your eyes. Breathe in. <br> I am holding your hand right now.";
+                    msgBox.style.color = "#60a5fa"; 
+                } else if (type === 'hype') {
+                    msgBox.innerHTML = "You are capable of AMAZING things! <br> I believe in you so much!";
+                    msgBox.style.color = "#facc15"; 
+                }
+                msgBox.style.opacity = 1;
+                msgBox.style.transform = "translateY(0)";
+            }, 300);
+        }
 
-            if (!flame.classList.contains('blown-out')) {
-                // Blow out flame
-                flame.classList.add('blown-out');
-                smoke.classList.remove('hidden');
-                smoke.style.opacity = '1';
+        // --- 3. CATCH STAR LOGIC ---
+        function catchStar(element) {
+            const msg = document.getElementById('wish-reveal');
+            const icon = element.querySelector('i');
+            
+            icon.classList.remove('fa-star');
+            icon.classList.add('fa-check', 'text-green-400');
+            msg.style.opacity = 1;
+            msg.style.transform = "translate(-50%, 10px)";
+            createMiniBurst(element);
+        }
+
+        function createMiniBurst(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for(let i=0; i<20; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'fixed';
+                p.style.left = centerX + 'px';
+                p.style.top = centerY + 'px';
+                p.style.width = '4px';
+                p.style.height = '4px';
+                p.style.background = 'gold';
+                p.style.borderRadius = '50%';
+                p.style.pointerEvents = 'none';
+                p.style.zIndex = '9999';
+                document.body.appendChild(p);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 100 + 50;
                 
-                // Animate Smoke
-                smoke.animate([
-                    { transform: 'translate(-50%, 0) scale(1)', opacity: 0.8 },
-                    { transform: 'translate(-50%, -50px) scale(2)', opacity: 0 }
-                ], { duration: 2000, easing: 'ease-out' });
-
-                // Hide instruction, Show Wish
-                instruction.style.display = 'none';
-                wishMessage.classList.remove('hidden');
-                wishMessage.classList.add('animate-bounce');
-
-                // BIG Reaction
-                container.style.transform = "scale(1.1)";
-                setTimeout(() => container.style.transform = "scale(1)", 300);
-                
-                // Explode Confetti violently
-                explodeConfetti(3); 
+                p.animate([
+                    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+                    { transform: `translate(${Math.cos(angle)*velocity}px, ${Math.sin(angle)*velocity}px) scale(0)`, opacity: 0 }
+                ], { duration: 800, easing: 'ease-out' }).onfinish = () => p.remove();
             }
         }
 
-        // --- 4. LETTER INTERACTION ---
-        function toggleLetter() {
-            const front = document.getElementById('envelope-front');
-            const content = document.getElementById('letter-content');
-            
-            if (front.style.transform.includes("scale(0)")) {
-                // Close
-                front.style.transform = "translateY(0) scale(1)";
-                content.style.opacity = "0";
-                content.style.zIndex = "0";
-                content.style.transform = "scale(0.95)";
-            } else {
-                // Open
-                front.style.transform = "translateY(100px) scale(0)";
-                setTimeout(() => {
-                    content.style.opacity = "1";
-                    content.style.zIndex = "20";
-                    content.style.transform = "scale(1)";
-                }, 200);
+        // --- 4. TICKET LOGIC ---
+        function redeemTicket(el) {
+            if(!el.classList.contains('redeemed')) {
+                el.classList.add('redeemed');
+                el.style.borderColor = "#4ade80"; // Green
+                const title = el.querySelector('h3').innerText;
+                const sub = el.querySelector('div:last-child');
+                sub.innerText = "TICKET BOOKED! ❤️";
+                sub.style.color = "#4ade80";
+                sub.style.opacity = "1";
+                createMiniBurst(el);
             }
         }
 
-        // --- 5. COUPON REDEMPTION ---
-        function redeemCoupon(element) {
-            if(!element.classList.contains('redeemed')) {
-                element.classList.add('redeemed');
-                const btn = element.querySelector('div:last-child');
-                btn.innerText = "REDEEMED!";
-                btn.style.backgroundColor = "#4ade80"; 
-                btn.style.color = "white";
-                
-                // More fun alert
-                const title = element.querySelector('h4').innerText;
-                alert(`Validating "${title}"...\n\n✅ APPROVED! \nTake a screenshot now!`);
-                explodeConfetti(0.5);
-            }
+        // --- 5. LANTERN LOGIC (FIXED) ---
+        function releaseLantern() {
+            const l = document.createElement('div');
+            l.classList.add('lantern');
+            
+            const flame = document.createElement('div');
+            flame.classList.add('lantern-flame');
+            l.appendChild(flame);
+            
+            // Start from bottom of viewport but visible
+            const startX = Math.random() * 80 + 10; 
+            l.style.left = startX + 'vw';
+            l.style.bottom = '-100px'; // Start just off screen
+            
+            document.body.appendChild(l);
+            
+            // Remove after animation completes
+            setTimeout(() => {
+                l.remove();
+            }, 12500);
         }
 
-        // --- 6. LOVE CALCULATOR ---
-        function calculateLove() {
-            const container = document.getElementById('love-meter-container');
-            const bar = document.getElementById('love-bar');
-            const result = document.getElementById('love-result');
-            
-            container.classList.remove('hidden');
-            result.innerText = "Calculating...";
-            
-            setTimeout(() => {
-                bar.style.width = "100%";
-            }, 100);
-
-            setTimeout(() => {
-                result.innerText = "100%...";
-            }, 1000);
-
-            setTimeout(() => {
-                result.innerText = "Wait...";
-            }, 2000);
-
-            setTimeout(() => {
-                result.innerText = "ERROR: Love is too big to measure! ∞%";
-                result.classList.add('animate-pulse');
-                explodeConfetti(1);
-            }, 3000);
-        }
-
-        // --- 7. COMPLIMENT DISPENSER ---
-        const compliments = [
-            "Your smile lights up the room!",
-            "You are literally the cutest human.",
-            "You're my favorite thought.",
-            "I love your laugh!",
-            "You make life so much better.",
-            "You look beautiful today!",
-            "Smart, funny, and gorgeous? Unfair!"
-        ];
-
-        function giveCompliment() {
-            const display = document.getElementById('compliment-display');
-            const random = compliments[Math.floor(Math.random() * compliments.length)];
+        // --- 6. ORBITING PROMISES ---
+        function showPromise(text) {
+            const display = document.getElementById('promise-display');
             display.style.opacity = 0;
             setTimeout(() => {
-                display.innerText = random;
+                display.innerText = "“" + text + "”";
                 display.style.opacity = 1;
             }, 200);
         }
 
-        // --- 8. MOOD SWITCHER ---
-        function setTheme(theme) {
-            if(theme === 'romantic') {
-                document.body.style.background = "linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1)";
-            } else if (theme === 'party') {
-                document.body.style.background = "linear-gradient(-45deg, #fce38a, #f38181, #eaffd0, #95e1d3)";
-                explodeConfetti(2);
-            } else if (theme === 'calm') {
-                document.body.style.background = "linear-gradient(-45deg, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1)";
-            }
-        }
-
-        // --- 9. BALLOON POPPER ---
-        function releaseBalloons() {
-            for(let i=0; i<10; i++) {
-                setTimeout(() => {
-                    const b = document.createElement('div');
-                    b.classList.add('balloon');
-                    b.innerText = ['🎈','🎀','🎁'][Math.floor(Math.random()*3)];
-                    b.style.left = Math.random() * 80 + 10 + 'vw';
-                    b.onclick = function() {
-                        this.innerText = '💥';
-                        setTimeout(() => this.remove(), 200);
-                    };
-                    document.body.appendChild(b);
-                    setTimeout(() => b.remove(), 6000);
-                }, i * 300);
-            }
-        }
-
-        // --- 10. FLOWER GARDEN ---
-        function plantFlower() {
-            const garden = document.getElementById('garden');
-            const flower = document.createElement('span');
-            flower.innerText = ['🌻','🌷','🌹','🌸','🌺','💐'][Math.floor(Math.random()*6)];
-            flower.classList.add('animate-bounce');
-            garden.appendChild(flower);
-        }
-
-        // --- CONFETTI CANNON ---
-        const canvas = document.getElementById("confetti");
-        const ctx = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        let confettiParticles = [];
-
-        function explodeConfetti(intensity = 1) {
-            for (let i = 0; i < 150 * intensity; i++) {
-                confettiParticles.push({
-                    x: canvas.width / 2,
-                    y: canvas.height / 2,
-                    r: Math.random() * 6 + 2,
-                    dx: (Math.random() - 0.5) * 20,
-                    dy: (Math.random() - 0.5) * 20,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    tilt: Math.floor(Math.random() * 10) - 10,
-                    tiltAngleIncremental: Math.random() * 0.07 + 0.05,
-                    tiltAngle: 0
-                });
-            }
-            if(!isAnimating) animateConfetti();
-        }
-
-        let isAnimating = false;
-
-        function animateConfetti() {
-            isAnimating = true;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // --- 7. COSMIC SIGNAL ---
+        function broadcastSignal() {
+            const btn = document.querySelector('.signal-btn');
+            const status = document.getElementById('signal-status');
             
-            confettiParticles.forEach((p, index) => {
-                p.tiltAngle += p.tiltAngleIncremental;
-                p.y += (Math.cos(p.tiltAngle) + 3 + p.r / 2) / 2;
-                p.x += Math.sin(p.tiltAngle) * 2;
-                p.tilt = Math.sin(p.tiltAngle) * 15;
+            if(!btn.classList.contains('signal-active')) {
+                btn.classList.add('signal-active');
+                status.innerText = "BROADCASTING LOVE FREQUENCY...";
+                status.style.color = "#facc15";
+                
+                setTimeout(() => {
+                    status.innerText = "SIGNAL RECEIVED BY HER HEART ❤️";
+                    status.style.color = "#4ade80";
+                    btn.classList.remove('signal-active');
+                }, 4000);
+            }
+        }
 
-                ctx.beginPath();
-                ctx.lineWidth = p.r;
-                ctx.strokeStyle = p.color;
-                ctx.moveTo(p.x + p.tilt + p.r / 3, p.y);
-                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 5);
-                ctx.stroke();
-
-                if (p.y > canvas.height) {
-                    confettiParticles.splice(index, 1);
+        // --- 8. SCROLL ANIMATION ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
                 }
             });
+        }, { threshold: 0.1 });
 
-            if (confettiParticles.length > 0) {
-                requestAnimationFrame(animateConfetti);
-            } else {
-                isAnimating = false;
-            }
-        }
-
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+        document.querySelectorAll('.fade-in-section').forEach((section) => {
+            observer.observe(section);
         });
 
-        createFloatingHearts();
     </script>
 </body>
 </html>
